@@ -15,6 +15,7 @@ Java 21 · Spring Boot 3.3 · PostgreSQL 16 · React 18 · TypeScript · Docker
 ## 📋 Mục lục
 
 - [Tính năng](#-tính-năng)
+- [Ảnh chụp giao diện](#-ảnh-chụp-giao-diện)
 - [Công nghệ sử dụng](#-công-nghệ-sử-dụng)
 - [Mô hình dữ liệu](#-mô-hình-dữ-liệu)
 - [Chạy dự án](#-chạy-dự-án)
@@ -72,6 +73,22 @@ Java 21 · Spring Boot 3.3 · PostgreSQL 16 · React 18 · TypeScript · Docker
 | **Giao diện** | Hỗ trợ sáng/tối theo hệ thống, responsive, có bộ component dùng lại + trang UI Kit |
 
 ---
+
+## 🖼 Ảnh chụp giao diện
+
+| Đăng nhập | Dashboard học sinh |
+| --- | --- |
+| ![Đăng nhập](docs/screenshots/login.png) | ![Dashboard học sinh](docs/screenshots/student-dashboard.png) |
+
+| Danh sách đề | Chi tiết đề thi |
+| --- | --- |
+| ![Danh sách đề](docs/screenshots/quizzes.png) | ![Chi tiết đề](docs/screenshots/quiz-detail.png) |
+
+| Dashboard giáo viên | Ngân hàng câu hỏi (bộ lọc & thẻ chủ đề) |
+| --- | --- |
+| ![Dashboard giáo viên](docs/screenshots/teacher-dashboard.png) | ![Ngân hàng câu hỏi](docs/screenshots/question-bank.png) |
+
+![Danh sách câu hỏi trong ngân hàng](docs/screenshots/question-bank-list.png)
 
 ## 🛠 Công nghệ sử dụng
 
