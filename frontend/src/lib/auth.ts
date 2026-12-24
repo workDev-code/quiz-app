@@ -17,10 +17,43 @@ interface AuthState {
   clear: () => void
 }
 
+interface SessionSnapshot {
+  user: AuthUser | null
+  token: string | null
+  expiresAt: number | null
+}
+
+function readSession(): SessionSnapshot {
+  try {
+    const token = sessionStorage.getItem('token')
+    const userStr = sessionStorage.getItem('user')
+    const expStr = sessionStorage.getItem('expiresAt')
+    if (!token || !userStr || !expStr) {
+      return { user: null, token: null, expiresAt: null }
+    }
+    const expiresAt = Number(expStr)
+    if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
+      sessionStorage.removeItem('token')
+      sessionStorage.removeItem('user')
+      sessionStorage.removeItem('expiresAt')
+      return { user: null, token: null, expiresAt: null }
+    }
+    const user = JSON.parse(userStr) as AuthUser
+    if (!user || (user.role !== 'STUDENT' && user.role !== 'TEACHER')) {
+      return { user: null, token: null, expiresAt: null }
+    }
+    return { user, token, expiresAt }
+  } catch {
+    return { user: null, token: null, expiresAt: null }
+  }
+}
+
+const initialSession = readSession()
+
 export const useAuth = create<AuthState>((set) => ({
-  user: null,
-  token: null,
-  expiresAt: null,
+  user: initialSession.user,
+  token: initialSession.token,
+  expiresAt: initialSession.expiresAt,
   setAuth: ({ token, user, expiresInSeconds }) => {
     sessionStorage.setItem('token', token)
     sessionStorage.setItem('user', JSON.stringify(user))
@@ -37,18 +70,5 @@ export const useAuth = create<AuthState>((set) => ({
 
 /** Khôi phục session từ sessionStorage khi reload trang. */
 export function bootstrapAuth() {
-  const token = sessionStorage.getItem('token')
-  const userStr = sessionStorage.getItem('user')
-  const expStr = sessionStorage.getItem('expiresAt')
-  if (token && userStr && expStr) {
-    const expiresAt = Number(expStr)
-    if (expiresAt > Date.now()) {
-      try {
-        const user = JSON.parse(userStr) as AuthUser
-        useAuth.setState({ token, user, expiresAt })
-      } catch { /* ignore */ }
-    } else {
-      sessionStorage.clear()
-    }
-  }
+  useAuth.setState(readSession())
 }
